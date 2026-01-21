@@ -1,12 +1,16 @@
 from flask import Flask, render_template, request
 import os
 from deeplearning import OCR
+
 # webserver gateway interface
 app = Flask(__name__)
 
-BASE_PATH = os.getcwd()
-UPLOAD_PATH = os.path.join(
-    BASE_PATH, '/Users/asik/Desktop/ANPR/WebbApp/static/upload')
+# Use absolute path based on the current file's directory
+BASE_PATH = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_PATH = os.path.join(BASE_PATH, 'static', 'upload')
+
+# Ensure upload directory exists
+os.makedirs(UPLOAD_PATH, exist_ok=True)
 
 
 @app.route('/', methods=['POST', 'GET'])
@@ -24,4 +28,7 @@ def index():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Get port from environment variable (Render sets this automatically)
+    port = int(os.environ.get('PORT', 5000))
+    # Bind to 0.0.0.0 to make the server publicly accessible
+    app.run(host='0.0.0.0', port=port, debug=False)

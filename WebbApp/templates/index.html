@@ -19,6 +19,7 @@
           class="rounded float-left img-fluid"
           src="/static/upload/{{upload_image}}"
           alt=""
+          style="height: 300px; width: 500px; object-fit: contain"
         />
       </td>
       <td>
@@ -26,6 +27,7 @@
           class="rounded float-right img-fluid"
           src="/static/predict/{{upload_image}}"
           alt=""
+          style="height: 300px; width: 500px; object-fit: contain"
         />
       </td>
     </tr>
@@ -38,7 +40,12 @@
     </tr>
     <tr style="border: solid black">
       <td>
-        <img class="img-fluid" src="/static/roi/{{ upload_image }}" alt="" />
+        <img
+          class="img-fluid"
+          src="/static/roi/{{ upload_image }}"
+          alt=""
+          style="width: 400px; height: 100px; object-fit: cover"
+        />
       </td>
       <td style="background-color: #c1dce0">
         <h1 class="display-8">{{ text }}</h1>
